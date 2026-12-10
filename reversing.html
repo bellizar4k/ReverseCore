@@ -73,7 +73,31 @@
         }
 
         #toast {
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1300;
+            color: #0f172a;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(242, 250, 253, 0.9));
+            border: 1.5px solid rgba(0, 166, 198, 0.55);
+            box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.18), 0 1px 0 rgba(255, 255, 255, 0.92) inset;
+            -webkit-backdrop-filter: blur(16px) saturate(165%);
+            backdrop-filter: blur(16px) saturate(165%);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        #toast svg {
+            color: #00a9d1;
+            flex-shrink: 0;
+            transition: color 0.35s ease;
+        }
+
+        html[data-theme="dark"] #toast {
+            color: #e6edf5;
+            background: linear-gradient(145deg, rgba(19, 32, 49, 0.94), rgba(13, 23, 36, 0.92));
+            border-color: rgba(0, 208, 255, 0.45);
+            box-shadow: 0 20px 46px -12px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+        }
+
+        html[data-theme="dark"] #toast svg {
+            color: #00d0ff;
         }
 
         ::-webkit-scrollbar {
@@ -2370,8 +2394,12 @@
             box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
         }
         .account-toggle svg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
             width: 20px;
             height: 20px;
+            margin: auto;
         }
         .account-dot {
             position: absolute;
@@ -2381,9 +2409,11 @@
             height: 7px;
             border-radius: 50%;
             background: #94a3b8;
+            z-index: 3;
             border: 1px solid #ffffff;
             transition: background-color 0.3s ease, box-shadow 0.3s ease;
         }
+        .account-toggle.has-avatar .account-dot { display: none; }
         .account-toggle.is-auth {
             border-color: rgba(0, 208, 255, 0.72);
         }
@@ -2613,6 +2643,93 @@
             border: 1px solid rgba(0, 208, 255, 0.28);
             background: rgba(0, 208, 255, 0.06);
         }
+        .rc-profile-hero {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px;
+            border: 1px solid rgba(0, 208, 255, 0.3);
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(0, 208, 255, 0.11), rgba(255, 255, 255, 0.68) 72%);
+        }
+        .rc-avatar-frame {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 76px;
+            height: 76px;
+            flex: 0 0 76px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 208, 255, 0.58);
+            border-radius: 50%;
+            color: #00a9d1;
+            background: linear-gradient(145deg, #e6faff, #ffffff);
+            box-shadow: 0 8px 22px rgba(0, 169, 209, 0.14), 0 0 0 4px rgba(0, 208, 255, 0.08);
+        }
+        .rc-avatar-frame > img {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .rc-avatar-placeholder {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 32px;
+            height: 32px;
+            margin: auto;
+        }
+        .rc-avatar-details { min-width: 0; flex: 1; }
+        .rc-avatar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+        .rc-avatar-action {
+            min-height: 34px;
+            padding: 8px 11px;
+            border: 1px solid rgba(0, 169, 209, 0.4);
+            border-radius: 10px;
+            color: #087d9a;
+            background: rgba(255, 255, 255, 0.78);
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .2s ease, background .2s ease, border-color .2s ease;
+        }
+        .rc-avatar-action:hover { transform: translateY(-1px); border-color: #00d0ff; background: #fff; }
+        .rc-avatar-action.is-primary { color: #071722; border-color: #00d0ff; background: linear-gradient(135deg, #8cecff, #e8fbff); }
+        .rc-avatar-status {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        .account-avatar {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        html[data-theme="dark"] .rc-profile-hero { background: linear-gradient(135deg, rgba(0, 208, 255, 0.12), rgba(13, 23, 36, 0.72) 72%); }
+        html[data-theme="dark"] .rc-avatar-frame { color: #55d7ef; background: linear-gradient(145deg, #183148, #0d1724); }
+        html[data-theme="dark"] .rc-avatar-action { color: #8cecff; border-color: rgba(0, 208, 255, 0.35); background: rgba(15, 31, 47, 0.9); }
+        html[data-theme="dark"] .rc-avatar-action:hover { background: #1b2c40; }
+        html[data-theme="dark"] .rc-avatar-action.is-primary { color: #071722; border-color: #00d0ff; background: linear-gradient(135deg, #8cecff, #e8fbff); }
+        @media (max-width: 420px) {
+            .rc-auth-card { padding-left: 20px; padding-right: 20px; }
+            .rc-avatar-frame { width: 66px; height: 66px; flex-basis: 66px; }
+            .rc-profile-hero { gap: 11px; padding: 12px; }
+            .rc-avatar-actions { gap: 6px; }
+            .rc-avatar-action { padding: 7px 9px; font-size: 9px; }
+        }
 
     </style>
     <script>
@@ -2637,8 +2754,8 @@
         </div>
     </div>
 
-    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl border-2 border-[#00d0ff] shadow-2xl flex items-center space-x-3 translate-y-20 opacity-0 pointer-events-none">
-        <svg class="w-5 h-5 text-[#00d0ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 px-5 py-3 rounded-xl flex items-center space-x-3 translate-y-20 opacity-0 pointer-events-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
         <span id="toast-text" class="text-xs">Скопировано в буфер обмена!</span>
     </div>
 
@@ -2706,10 +2823,11 @@
                         </svg>
                     </button>
                     <button id="account-toggle" class="account-toggle" type="button" aria-label="Аккаунт" title="Аккаунт">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg id="account-avatar-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="8" r="4"></circle>
                             <path d="M5 20a7 7 0 0 1 14 0"></path>
                         </svg>
+                        <img id="account-avatar" class="account-avatar" alt="" hidden>
                         <span class="account-dot" aria-hidden="true"></span>
                     </button>
                 </div>
@@ -3238,25 +3356,45 @@ ADD RAX, 5</textarea>
             { name: "Pycdc", desc: "Программа для превращения скомпилированного байткода Python обратно в .py.", cat: "Python", link: "https://github.com/zrax/pycdc" }
         ];
 
-        const ratingsStorageKey = "reversecore-article-ratings-v1";
-
-        function loadArticleRatings() {
-            try {
-                const stored = JSON.parse(localStorage.getItem(ratingsStorageKey) || "{}");
-                if (stored && typeof stored === "object" && !Array.isArray(stored)) {
-                    return Object.fromEntries(Object.entries(stored).filter(([id, score]) =>
-                        articlesData.some(article => article.id === id) && Number.isInteger(score) && score >= 1 && score <= 5
-                    ));
-                }
-            } catch {}
-            return {};
-        }
-
-        let articleRatings = loadArticleRatings();
+        const ratingsTableName = "article_ratings";
+        let ratingSupabaseClient = null;
+        let ratingUser = null;
+        let ratingSummaries = Object.create(null);
+        let articleRatings = Object.create(null);
+        let ratingSavingArticles = new Set();
+        let ratingsLoading = true;
+        let ratingLoadError = "";
+        let ratingRequestId = 0;
 
         function getArticleRating(articleId) {
-            const score = articleRatings[articleId] || 0;
-            return { score, count: score ? 1 : 0 };
+            const summary = ratingSummaries[articleId] || { count: 0, average: 0 };
+            return {
+                score: articleRatings[articleId] || 0,
+                count: summary.count,
+                average: summary.average
+            };
+        }
+
+        function ratingVotesLabel(count) {
+            const lastTwo = count % 100;
+            const last = count % 10;
+            const noun = lastTwo >= 11 && lastTwo <= 14 ? "голосов"
+                : last === 1 ? "голос"
+                : last >= 2 && last <= 4 ? "голоса" : "голосов";
+            return `${count} ${noun}`;
+        }
+
+        function describeRatingError(error) {
+            const message = String(error?.message || "").toLowerCase();
+            const code = String(error?.code || "").toUpperCase();
+            if (["42P01", "42703", "42P10", "PGRST202", "PGRST204"].includes(code) ||
+                /article_ratings|get_article_rating_summaries|schema cache|on conflict/i.test(message)) {
+                return "База голосований ещё не настроена. Выполните SQL-файл article_ratings_setup.sql.";
+            }
+            if (code === "42501" || /row-level security|permission denied/i.test(message)) {
+                return "Нет доступа к голосованиям. Проверьте политики доступа Supabase.";
+            }
+            return "Не удалось связаться с базой голосований. Попробуйте ещё раз.";
         }
 
         function renderRatingStars(articleTitle) {
@@ -3276,7 +3414,7 @@ ADD RAX, 5</textarea>
                 <div class="rating-widget-summary" aria-live="polite">
                     <strong class="rating-average" data-rating-average>—</strong>
                     <span class="rating-out-of">/ 5</span>
-                    <span class="rating-count" data-rating-count>Пока нет голосов</span>
+                    <span class="rating-count" data-rating-count>Загрузка…</span>
                 </div>
             `;
             const stars = renderRatingStars(article.title);
@@ -3294,11 +3432,11 @@ ADD RAX, 5</textarea>
                         </div>
                         <div class="rating-widget-actions">
                             ${stars}
-                            <p class="rating-widget-status" data-rating-status role="status" aria-live="polite">Нажмите на звезду, чтобы поставить оценку.</p>
+                            <p class="rating-widget-status" data-rating-status role="status" aria-live="polite">Войдите в профиль, чтобы сохранить оценку.</p>
                         </div>
                         <p class="rating-local-note">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l2.5 2.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path></svg>
-                            Голос учитывается один раз в этом браузере. Его можно изменить, выбрав другую звезду.
+                            Одна оценка на пользователя для каждой статьи. Её можно изменить в любое время.
                         </p>
                     </section>
                 `;
@@ -3311,29 +3449,39 @@ ADD RAX, 5</textarea>
                         ${summary}
                     </div>
                     ${stars}
-                    <p class="rating-widget-status sr-only" data-rating-status role="status" aria-live="polite">Оцените статью от 1 до 5.</p>
+                    <p class="rating-widget-status sr-only" data-rating-status role="status" aria-live="polite">Войдите в профиль, чтобы сохранить оценку.</p>
                 </section>
             `;
         }
 
         function updateRatingWidget(widget) {
             const articleId = widget.dataset.articleId;
-            const { score, count } = getArticleRating(articleId);
-            const average = widget.querySelector("[data-rating-average]");
+            const { score, count, average } = getArticleRating(articleId);
+            const averageLabel = widget.querySelector("[data-rating-average]");
             const countLabel = widget.querySelector("[data-rating-count]");
             const status = widget.querySelector("[data-rating-status]");
+            const isSaving = ratingSavingArticles.has(articleId);
 
-            if (average) average.textContent = count ? score.toFixed(1) : "—";
-            if (countLabel) countLabel.textContent = count ? "1 голос на этом устройстве" : "Пока нет голосов";
-            if (status) status.textContent = score
-                ? `Ваша оценка: ${score} из 5. Нажмите другую звезду, чтобы изменить её.`
-                : "Нажмите на звезду, чтобы поставить оценку.";
+            if (averageLabel) averageLabel.textContent = count ? Number(average).toFixed(1) : "—";
+            if (countLabel) {
+                countLabel.textContent = ratingsLoading ? "Загрузка…"
+                    : ratingLoadError ? "—"
+                    : count ? ratingVotesLabel(count) : "Пока нет голосов";
+            }
+            if (status) {
+                status.textContent = isSaving ? "Сохраняем оценку в базе…"
+                    : ratingLoadError ? ratingLoadError
+                    : score ? `Ваша оценка: ${score} из 5. Нажмите другую звезду, чтобы изменить её.`
+                    : ratingUser ? "Нажмите на звезду, чтобы сохранить оценку."
+                    : "Войдите в профиль, чтобы сохранить оценку.";
+            }
 
             widget.querySelectorAll(".rating-star-button").forEach(button => {
                 const value = Number(button.dataset.ratingScore);
                 button.classList.toggle("is-filled", score > 0 && value <= score);
                 button.setAttribute("aria-checked", String(value === score));
                 button.tabIndex = value === (score || 1) ? 0 : -1;
+                button.disabled = isSaving;
             });
         }
 
@@ -3343,18 +3491,110 @@ ADD RAX, 5</textarea>
             });
         }
 
-        function submitArticleRating(articleId, score) {
-            if (!articlesData.some(article => article.id === articleId) || !Number.isInteger(score) || score < 1 || score > 5) return;
+        function updateAllRatingWidgets() {
+            document.querySelectorAll("[data-rating-widget]").forEach(updateRatingWidget);
+        }
 
-            articleRatings[articleId] = score;
-            let saved = false;
+        async function refreshArticleRatingData() {
+            const client = ratingSupabaseClient;
+            if (!client) {
+                ratingsLoading = false;
+                ratingLoadError = "Оценки пока недоступны.";
+                updateAllRatingWidgets();
+                return;
+            }
+
+            const requestId = ++ratingRequestId;
+            ratingsLoading = true;
+            updateAllRatingWidgets();
+
+            const ownVotesRequest = ratingUser?.id
+                ? client.from(ratingsTableName).select("article_id,rating").eq("user_id", ratingUser.id)
+                : Promise.resolve({ data: [], error: null });
+
             try {
-                localStorage.setItem(ratingsStorageKey, JSON.stringify(articleRatings));
-                saved = true;
-            } catch {}
+                const [summaryResult, ownVotesResult] = await Promise.all([
+                    client.rpc("get_article_rating_summaries"),
+                    ownVotesRequest
+                ]);
+                if (requestId !== ratingRequestId) return;
+                if (summaryResult.error) throw summaryResult.error;
+                if (ownVotesResult.error) throw ownVotesResult.error;
 
+                const nextSummaries = Object.create(null);
+                (summaryResult.data || []).forEach(row => {
+                    if (articlesData.some(article => article.id === row.article_id)) {
+                        nextSummaries[row.article_id] = {
+                            count: Number(row.vote_count) || 0,
+                            average: Number(row.average_rating) || 0
+                        };
+                    }
+                });
+                const nextOwnVotes = Object.create(null);
+                (ownVotesResult.data || []).forEach(row => {
+                    const rating = Number(row.rating);
+                    if (articlesData.some(article => article.id === row.article_id) && Number.isInteger(rating) && rating >= 1 && rating <= 5) {
+                        nextOwnVotes[row.article_id] = rating;
+                    }
+                });
+                ratingSummaries = nextSummaries;
+                articleRatings = nextOwnVotes;
+                ratingLoadError = "";
+            } catch (error) {
+                if (requestId !== ratingRequestId) return;
+                ratingLoadError = describeRatingError(error);
+            } finally {
+                if (requestId === ratingRequestId) {
+                    ratingsLoading = false;
+                    updateAllRatingWidgets();
+                }
+            }
+        }
+
+        window.addEventListener("reversecore-auth-change", event => {
+            const detail = event.detail || {};
+            const nextUser = detail.user || null;
+            if ((ratingUser?.id || "") !== (nextUser?.id || "")) articleRatings = Object.create(null);
+            ratingSupabaseClient = detail.client || null;
+            ratingUser = nextUser;
+            refreshArticleRatingData();
+        });
+
+        async function submitArticleRating(articleId, score) {
+            if (!articlesData.some(article => article.id === articleId) || !Number.isInteger(score) || score < 1 || score > 5) return;
+            if (!ratingUser?.id || !ratingUser?.email) {
+                updateRatingWidgets(articleId);
+                if (typeof showToast === "function") showToast("Войдите в профиль, чтобы оставить оценку.");
+                document.getElementById("account-toggle")?.click();
+                return;
+            }
+            if (!ratingSupabaseClient || ratingSavingArticles.has(articleId)) {
+                if (typeof showToast === "function") showToast(ratingLoadError || "Оценки временно недоступны.");
+                return;
+            }
+
+            ratingSavingArticles.add(articleId);
             updateRatingWidgets(articleId);
-            showToast(saved ? `Оценка ${score} из 5 сохранена` : `Оценка ${score} из 5 принята до закрытия страницы`);
+            try {
+                const { error } = await ratingSupabaseClient.from(ratingsTableName).upsert({
+                    article_id: articleId,
+                    user_id: ratingUser.id,
+                    email: ratingUser.email.trim().toLowerCase(),
+                    rating: score
+                }, { onConflict: "article_id,user_id" });
+                if (error) throw error;
+                articleRatings[articleId] = score;
+                await refreshArticleRatingData();
+                updateRatingWidgets(articleId);
+                if (typeof showToast === "function") showToast(`Оценка ${score} из 5 сохранена в базе.`);
+            } catch (error) {
+                ratingLoadError = describeRatingError(error);
+                updateRatingWidgets(articleId);
+                if (typeof showToast === "function") showToast(ratingLoadError);
+            } finally {
+                ratingSavingArticles.delete(articleId);
+                updateRatingWidgets(articleId);
+            }
         }
 
         let activeTag = "ALL";
@@ -3862,11 +4102,6 @@ ADD RAX, 5</textarea>
             event.preventDefault();
         });
 
-        window.addEventListener('storage', event => {
-            if (event.key !== ratingsStorageKey && event.key !== null) return;
-            articleRatings = loadArticleRatings();
-            document.querySelectorAll('[data-rating-widget]').forEach(updateRatingWidget);
-        });
 
         document.addEventListener('click', event => {
             const menuWrap = document.querySelector('.details-menu-wrap');
@@ -4313,9 +4548,27 @@ ADD RAX, 5</textarea>
             </div>
 
             <div id="rc-profile-box" class="space-y-3 mt-4" hidden>
+                <div class="rc-profile-hero">
+                    <div class="rc-avatar-frame">
+                        <svg id="rc-avatar-placeholder" class="rc-avatar-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M5 20a7 7 0 0 1 14 0"></path>
+                        </svg>
+                        <img id="rc-profile-avatar" alt="Фото профиля" hidden>
+                    </div>
+                    <div class="rc-avatar-details">
+                        <div id="rc-prof-nick" class="text-sm font-semibold"></div>
+                        <div id="rc-prof-email" class="text-[11px] text-slate-500 mt-0.5 break-all"></div>
+                    </div>
+                </div>
                 <div class="rc-profile-card">
-                    <div id="rc-prof-nick" class="text-sm"></div>
-                    <div id="rc-prof-email" class="text-[11px] text-slate-500 mt-0.5"></div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-500">Фото профиля</div>
+                    <div class="rc-avatar-actions">
+                        <button id="rc-avatar-pick" class="rc-avatar-action is-primary" type="button">Загрузить фото</button>
+                        <button id="rc-avatar-reset" class="rc-avatar-action" type="button" hidden>Вернуть исходное фото</button>
+                    </div>
+                    <input id="rc-avatar-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                    <span id="rc-avatar-status" class="rc-avatar-status" role="status" aria-live="polite"></span>
                 </div>
                 <button id="rc-logout-btn" class="rc-auth-google" type="button">Выйти</button>
             </div>
@@ -4374,8 +4627,17 @@ ADD RAX, 5</textarea>
         const profileBox = document.getElementById("rc-profile-box");
         const profNick = document.getElementById("rc-prof-nick");
         const profEmail = document.getElementById("rc-prof-email");
+        const profileAvatar = document.getElementById("rc-profile-avatar");
+        const profileAvatarPlaceholder = document.getElementById("rc-avatar-placeholder");
+        const accountAvatar = document.getElementById("account-avatar");
+        const accountAvatarPlaceholder = document.getElementById("account-avatar-placeholder");
+        const avatarFile = document.getElementById("rc-avatar-file");
+        const avatarPickBtn = document.getElementById("rc-avatar-pick");
+        const avatarResetBtn = document.getElementById("rc-avatar-reset");
+        const avatarStatus = document.getElementById("rc-avatar-status");
         const logoutBtn = document.getElementById("rc-logout-btn");
 
+        let currentUser = null;
         let mode = "login";
         let pendingEmail = "";
         let pendingPassword = "";
@@ -4450,7 +4712,75 @@ ADD RAX, 5</textarea>
             } catch {}
         }
 
+        function safePhotoSource(value) {
+            if (typeof value !== "string" || !value.trim()) return "";
+            const source = value.trim();
+            if (/^data:image\/(?:jpeg|png|webp);base64,/i.test(source)) return source;
+            try {
+                const parsed = new URL(source);
+                return parsed.protocol === "https:" ? parsed.href : "";
+            } catch {
+                return "";
+            }
+        }
+
+        function localAvatarKey(user) {
+            return user?.id ? `reversecore-avatar-${user.id}` : "";
+        }
+
+        function userPhoto(user) {
+            const meta = user?.user_metadata || {};
+            const googleIdentity = user?.identities?.find(item => item.provider === "google")?.identity_data || {};
+            let localPhoto = "";
+            let useOriginal = false;
+            try {
+                const saved = localAvatarKey(user) && localStorage.getItem(localAvatarKey(user));
+                useOriginal = saved === "__use_original__";
+                if (!useOriginal) localPhoto = safePhotoSource(saved);
+            } catch {}
+            return localPhoto || (!useOriginal && safePhotoSource(meta.custom_avatar_url)) ||
+                safePhotoSource(meta.avatar_url) || safePhotoSource(meta.picture) || safePhotoSource(meta.avatar) ||
+                safePhotoSource(googleIdentity.picture) || safePhotoSource(googleIdentity.avatar_url);
+        }
+
+        function setPhotoElement(image, placeholder, source) {
+            if (!image || !placeholder) return;
+            const cleanSource = safePhotoSource(source);
+            image.onerror = () => {
+                image.hidden = true;
+                image.removeAttribute("src");
+                placeholder.hidden = false;
+            };
+            if (cleanSource) {
+                image.src = cleanSource;
+                image.hidden = false;
+                placeholder.hidden = true;
+            } else {
+                image.hidden = true;
+                image.removeAttribute("src");
+                placeholder.hidden = false;
+            }
+        }
+
+        function renderAvatar(user) {
+            const photo = userPhoto(user);
+            setPhotoElement(profileAvatar, profileAvatarPlaceholder, photo);
+            setPhotoElement(accountAvatar, accountAvatarPlaceholder, photo);
+            toggleBtn?.classList.toggle("has-avatar", Boolean(photo));
+            let localCustomPhoto = false;
+            let useOriginal = false;
+            try {
+                const saved = localAvatarKey(user) && localStorage.getItem(localAvatarKey(user));
+                localCustomPhoto = Boolean(safePhotoSource(saved));
+                useOriginal = saved === "__use_original__";
+            } catch {}
+            const hasCustomPhoto = localCustomPhoto || (!useOriginal && Boolean(safePhotoSource(user?.user_metadata?.custom_avatar_url)));
+            if (avatarResetBtn) avatarResetBtn.hidden = !hasCustomPhoto;
+        }
+
         function renderUser(user) {
+            currentUser = user || null;
+            renderAvatar(currentUser);
             const loggedIn = Boolean(user && user.email);
             if (loggedIn) authCard?.classList.remove("is-otp");
             toggleBtn?.classList.toggle("is-auth", loggedIn);
@@ -4471,6 +4801,7 @@ ADD RAX, 5</textarea>
                 toggleBtn.title = "Аккаунт";
                 setMode(mode);
             }
+            window.dispatchEvent(new CustomEvent("reversecore-auth-change", { detail: { client: sb, user: currentUser } }));
         }
 
         function friendlyAuthError(err) {
@@ -4484,6 +4815,106 @@ ADD RAX, 5</textarea>
             if (/failed to fetch|networkerror/i.test(text)) return "Нет связи с Supabase. Проверьте интернет.";
             return text;
         }
+
+        async function photoToDataUrl(file) {
+            const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+            if (!file || !allowedTypes.includes(file.type)) throw new Error("Выберите фото в формате JPG, PNG или WebP.");
+            if (file.size > 8 * 1024 * 1024) throw new Error("Фото слишком большое. Максимальный размер — 8 МБ.");
+            const objectUrl = URL.createObjectURL(file);
+            try {
+                const image = new Image();
+                image.src = objectUrl;
+                await new Promise((resolve, reject) => {
+                    image.onload = resolve;
+                    image.onerror = () => reject(new Error("Не удалось открыть это изображение. Выберите другое фото."));
+                });
+                const width = image.naturalWidth;
+                const height = image.naturalHeight;
+                if (!width || !height) throw new Error("Файл не похож на изображение. Выберите фото JPG, PNG или WebP.");
+                const cropSize = Math.min(width, height);
+                const cropX = (width - cropSize) / 2;
+                const cropY = (height - cropSize) / 2;
+                const canvas = document.createElement("canvas");
+                canvas.width = 320;
+                canvas.height = 320;
+                const context = canvas.getContext("2d", { alpha: false });
+                if (!context) throw new Error("Не удалось обработать фото. Попробуйте другой файл.");
+                context.fillStyle = "#ffffff";
+                context.fillRect(0, 0, 320, 320);
+                context.drawImage(image, cropX, cropY, cropSize, cropSize, 0, 0, 320, 320);
+                return canvas.toDataURL("image/jpeg", 0.84);
+            } finally {
+                URL.revokeObjectURL(objectUrl);
+            }
+        }
+
+        avatarPickBtn?.addEventListener("click", () => avatarFile?.click());
+        avatarFile?.addEventListener("change", async () => {
+            const file = avatarFile.files?.[0];
+            avatarFile.value = "";
+            if (!file) return;
+            if (!sb || !currentUser) {
+                avatarStatus.textContent = "Сначала войдите в профиль, чтобы сохранить фото.";
+                return;
+            }
+            avatarPickBtn.disabled = true;
+            avatarStatus.textContent = "Готовим и сохраняем фото…";
+            try {
+                const avatarData = await photoToDataUrl(file);
+                const avatarBlob = await (await fetch(avatarData)).blob();
+                const avatarKey = localAvatarKey(currentUser);
+                try {
+                    if (!sb.storage?.from) throw new Error("Хранилище фото пока не подключено.");
+                    const objectPath = `${currentUser.id}/profile-avatar.jpg`;
+                    const bucket = sb.storage.from("avatars");
+                    const { error: uploadError } = await bucket.upload(objectPath, avatarBlob, {
+                        contentType: "image/jpeg", cacheControl: "3600", upsert: true
+                    });
+                    if (uploadError) throw uploadError;
+                    const publicUrl = bucket.getPublicUrl(objectPath)?.data?.publicUrl;
+                    if (!safePhotoSource(publicUrl)) throw new Error("Не удалось получить ссылку на фото.");
+                    const { data, error } = await sb.auth.updateUser({ data: { custom_avatar_url: publicUrl } });
+                    if (error) throw error;
+                    currentUser = data?.user || { ...currentUser, user_metadata: { ...(currentUser.user_metadata || {}), custom_avatar_url: publicUrl } };
+                } catch {
+                    // Without a configured avatars bucket, keep a per-account copy in this browser.
+                }
+                try { localStorage.setItem(avatarKey, avatarData); } catch {}
+                renderUser(currentUser);
+                avatarStatus.textContent = "Фото профиля обновлено.";
+            } catch (error) {
+                avatarStatus.textContent = friendlyAuthError(error);
+            } finally {
+                avatarPickBtn.disabled = false;
+            }
+        });
+
+        avatarResetBtn?.addEventListener("click", async () => {
+            if (!sb || !currentUser) return;
+            avatarResetBtn.disabled = true;
+            avatarStatus.textContent = "Возвращаем исходное фото…";
+            try {
+                const hadCloudPhoto = Boolean(safePhotoSource(currentUser.user_metadata?.custom_avatar_url));
+                if (hadCloudPhoto) {
+                    const { data, error } = await sb.auth.updateUser({ data: { custom_avatar_url: null } });
+                    if (error) throw error;
+                    currentUser = data?.user || { ...currentUser, user_metadata: { ...(currentUser.user_metadata || {}), custom_avatar_url: null } };
+                }
+                try { localStorage.removeItem(localAvatarKey(currentUser)); } catch {}
+                renderUser(currentUser);
+                avatarStatus.textContent = userPhoto(currentUser)
+                    ? "Исходное фото восстановлено."
+                    : "Своё фото убрано. Теперь можно загрузить другое.";
+            } catch (error) {
+                try { localStorage.setItem(localAvatarKey(currentUser), "__use_original__"); } catch {}
+                renderUser(currentUser);
+                avatarStatus.textContent = userPhoto(currentUser)
+                    ? "Исходное фото восстановлено."
+                    : friendlyAuthError(error);
+            } finally {
+                avatarResetBtn.disabled = false;
+            }
+        });
 
         toggleBtn?.addEventListener("click", () => { modal.hidden = false; });
         closeBtn?.addEventListener("click", () => { modal.hidden = true; });
@@ -4634,6 +5065,8 @@ ADD RAX, 5</textarea>
                 renderUser(user);
             });
             sb.auth.getSession().then(({ data }) => renderUser(data?.session?.user || null));
+        } else {
+            window.dispatchEvent(new CustomEvent("reversecore-auth-change", { detail: { client: null, user: null } }));
         }
     })();
     </script>
