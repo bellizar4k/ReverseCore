@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="REVERSE//CORE — понятный портал о реверс-инжиниринге, инструментах и практике для начинающих.">
     <meta name="theme-color" content="#f5fbfd">
-    <meta name="reversecore-supabase-url" content="https://qosjdfgftbmbxwnoosuu.supabase.co">
-    <meta name="reversecore-supabase-key" content="sb_publishable_ud6boh1tazYxpguGWXVd_Q_P-PQU2L5">
     <title>REVERSE//CORE — реверс-инжиниринг понятным языком</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2296,812 +2294,12 @@
             height: 100%;
             pointer-events: none;
         }
-        .account-entry {
-            display: inline-flex;
-            min-width: 46px;
-            height: 46px;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 0 14px;
-            border: 1px solid rgba(0, 166, 198, 0.38);
-            border-radius: 999px;
-            color: #0f172a;
-            background: linear-gradient(120deg, rgba(255,255,255,.86), rgba(218,248,255,.7) 55%, rgba(255,255,255,.76));
-            box-shadow: 0 8px 22px rgba(15, 23, 42, .07), 0 1px 0 #fff inset;
-            cursor: pointer;
-            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-        }
-
-        .account-entry:hover {
-            transform: translateY(-2px);
-            border-color: rgba(0, 166, 198, .7);
-            box-shadow: 0 12px 26px rgba(0, 166, 198, .16), 0 1px 0 #fff inset;
-        }
-
-        .account-entry:focus-visible,
-        .auth-close:focus-visible,
-        .auth-mode-button:focus-visible,
-        .auth-submit:focus-visible,
-        .auth-logout:focus-visible,
-        .auth-theme-choice:focus-visible,
-        .auth-password-toggle:focus-visible {
-            outline: 2px solid #00bddd !important;
-            outline-offset: 3px;
-        }
-
-        .account-entry svg {
-            width: 19px;
-            height: 19px;
-            flex: 0 0 auto;
-            fill: none;
-            stroke: currentColor;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            stroke-width: 1.7;
-            color: #008eae;
-        }
-
-        .account-entry-copy {
-            max-width: 142px;
-            overflow: hidden;
-            color: #173144;
-            font-size: 10px;
-            letter-spacing: .04em;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .account-entry-dot {
-            width: 7px;
-            height: 7px;
-            flex: 0 0 auto;
-            border-radius: 50%;
-            background: #94a3b8;
-            box-shadow: 0 0 0 2px rgba(148, 163, 184, .14);
-        }
-
-        .account-entry.is-authenticated .account-entry-dot {
-            background: #19c99a;
-            box-shadow: 0 0 10px rgba(25, 201, 154, .55);
-        }
-
-        #auth-modal {
-            z-index: 1200;
-        }
-
-        .auth-overlay {
-            position: fixed;
-            inset: 0;
-            display: grid;
-            place-items: center;
-            padding: 20px;
-            background: rgba(4, 14, 25, .56);
-            -webkit-backdrop-filter: blur(16px) saturate(135%);
-            backdrop-filter: blur(16px) saturate(135%);
-        }
-
-        .auth-overlay[hidden] {
-            display: none !important;
-        }
-
-        .auth-shell {
-            display: grid;
-            grid-template-columns: minmax(275px, .82fr) minmax(360px, 1.18fr);
-            width: min(920px, 100%);
-            max-height: min(760px, calc(100svh - 40px));
-            overflow: auto;
-            border: 1px solid rgba(255, 255, 255, .54);
-            border-radius: 26px;
-            background: #fbfdff;
-            box-shadow: 0 35px 110px rgba(0, 9, 21, .42), 0 1px 0 rgba(255,255,255,.9) inset;
-            scrollbar-width: thin;
-        }
-
-        .auth-visual {
-            position: relative;
-            display: flex;
-            min-height: 600px;
-            flex-direction: column;
-            overflow: hidden;
-            padding: 32px;
-            color: #eafaff;
-            background:
-                radial-gradient(ellipse at 80% 11%, rgba(0, 208, 255, .34), transparent 38%),
-                radial-gradient(ellipse at 15% 88%, rgba(31, 108, 141, .48), transparent 45%),
-                linear-gradient(150deg, #081522 0%, #102638 52%, #071523 100%);
-        }
-
-        .auth-visual::before,
-        .auth-visual::after {
-            position: absolute;
-            content: "";
-            pointer-events: none;
-        }
-
-        .auth-visual::before {
-            inset: 0;
-            opacity: .54;
-            background-image: linear-gradient(rgba(133, 221, 242, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(133, 221, 242, .07) 1px, transparent 1px);
-            background-size: 28px 28px;
-            mask-image: linear-gradient(160deg, black, transparent 72%);
-        }
-
-        .auth-visual::after {
-            top: 22%;
-            right: -115px;
-            width: 300px;
-            height: 300px;
-            border: 1px solid rgba(82, 219, 247, .24);
-            border-radius: 50%;
-            box-shadow: 0 0 0 30px rgba(82, 219, 247, .035), 0 0 0 70px rgba(82, 219, 247, .025);
-        }
-
-        .auth-visual-brand,
-        .auth-visual-copy,
-        .auth-visual-footer,
-        .auth-visual-orbit {
-            position: relative;
-            z-index: 1;
-        }
-
-        .auth-visual-brand {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            color: #f5fcff;
-            font-size: 12px;
-            letter-spacing: .16em;
-        }
-
-        .auth-visual-brand-mark {
-            display: grid;
-            width: 37px;
-            height: 37px;
-            place-items: center;
-            border: 1px solid rgba(0, 208, 255, .65);
-            border-radius: 12px;
-            color: #46dcf8;
-            background: rgba(255, 255, 255, .06);
-            box-shadow: 0 0 24px rgba(0, 208, 255, .15), inset 0 1px 0 rgba(255,255,255,.12);
-        }
-
-        .auth-visual-brand-mark svg {
-            width: 20px;
-            height: 20px;
-            fill: none;
-            stroke: currentColor;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            stroke-width: 1.8;
-        }
-
-        .auth-visual-orbit {
-            display: grid;
-            width: 166px;
-            height: 166px;
-            margin: auto auto 26px;
-            place-items: center;
-            border: 1px solid rgba(91, 219, 245, .3);
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(0, 208, 255, .13), rgba(0, 208, 255, .025) 64%, transparent 65%);
-            box-shadow: 0 0 70px rgba(0, 208, 255, .1), inset 0 0 28px rgba(0, 208, 255, .08);
-        }
-
-        .auth-visual-orbit svg {
-            width: 74px;
-            height: 74px;
-            fill: none;
-            stroke: #58dff8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            stroke-width: 1.15;
-            filter: drop-shadow(0 0 12px rgba(0, 208, 255, .48));
-        }
-
-        .auth-visual-kicker,
-        .auth-kicker {
-            margin: 0;
-            color: #0b9fc0;
-            font-size: 9px;
-            letter-spacing: .19em;
-            line-height: 1.4;
-            text-transform: uppercase;
-        }
-
-        .auth-visual-kicker {
-            color: #56dff8;
-        }
-
-        .auth-visual-copy h2 {
-            max-width: 340px;
-            margin: 10px 0 12px;
-            color: #f4fbff;
-            font-size: clamp(27px, 3.3vw, 37px);
-            letter-spacing: -.055em;
-            line-height: 1.06;
-        }
-
-        .auth-visual-copy h2 span {
-            color: #4bd5f0;
-        }
-
-        .auth-visual-copy > p:last-child {
-            max-width: 335px;
-            margin: 0;
-            color: #a9c1d0;
-            font-size: 11px;
-            line-height: 1.75;
-        }
-
-        .auth-visual-footer {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            margin-top: 28px;
-            color: #9db8c7;
-            font-size: 8px;
-            letter-spacing: .11em;
-            line-height: 1.5;
-        }
-
-        .auth-visual-footer svg {
-            width: 17px;
-            height: 17px;
-            flex: 0 0 auto;
-            fill: none;
-            stroke: #50d9f5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            stroke-width: 1.7;
-        }
-
-        .auth-main {
-            position: relative;
-            display: flex;
-            min-width: 0;
-            flex-direction: column;
-            padding: 38px clamp(24px, 4vw, 48px) 28px;
-            color: #102234;
-            background:
-                radial-gradient(ellipse at 100% 0%, rgba(0, 208, 255, .075), transparent 32%),
-                linear-gradient(145deg, #fff 0%, #f8fcfe 100%);
-        }
-
-        .auth-close {
-            position: absolute;
-            top: 19px;
-            right: 19px;
-            display: grid;
-            width: 36px;
-            height: 36px;
-            place-items: center;
-            border: 1px solid rgba(148, 163, 184, .2);
-            border-radius: 50%;
-            color: #53677a;
-            background: rgba(255, 255, 255, .68);
-            cursor: pointer;
-            transition: color .2s ease, transform .2s ease, border-color .2s ease;
-        }
-
-        .auth-close:hover {
-            transform: rotate(90deg);
-            border-color: rgba(0, 166, 198, .46);
-            color: #008eae;
-        }
-
-        .auth-close svg {
-            width: 17px;
-            height: 17px;
-            fill: none;
-            stroke: currentColor;
-            stroke-linecap: round;
-            stroke-width: 1.8;
-        }
-
-        .auth-topline {
-            margin: 6px 42px 10px 0;
-            color: #0797b6;
-            font-size: 8px;
-            letter-spacing: .18em;
-        }
-
-        .auth-heading {
-            margin: 0;
-            color: #0d1c2a;
-            font-size: clamp(24px, 3vw, 31px);
-            letter-spacing: -.055em;
-            line-height: 1.18;
-        }
-
-        .auth-description {
-            margin: 8px 0 22px;
-            color: #718294;
-            font-size: 10px;
-            line-height: 1.6;
-        }
-
-        .auth-mode-switch {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            margin-bottom: 20px;
-            padding: 4px;
-            border: 1px solid #e5edf2;
-            border-radius: 12px;
-            background: #f1f6f8;
-        }
-
-        .auth-mode-button {
-            min-height: 36px;
-            border: 1px solid transparent;
-            border-radius: 9px;
-            color: #718294;
-            background: transparent;
-            font-size: 9px;
-            letter-spacing: .06em;
-            cursor: pointer;
-            transition: color .18s ease, background .18s ease, box-shadow .18s ease;
-        }
-
-        .auth-mode-button[aria-selected="true"] {
-            border-color: rgba(0, 166, 198, .13);
-            color: #0e3445;
-            background: #fff;
-            box-shadow: 0 3px 10px rgba(15, 23, 42, .07);
-        }
-
-        .auth-form {
-            display: grid;
-            gap: 12px;
-        }
-
-        #auth-mode-switch[hidden] {
-            display: none !important;
-        }
-
-        .auth-field {
-            display: grid;
-            gap: 6px;
-        }
-
-        .auth-label {
-            color: #42586b;
-            font-size: 9px;
-            letter-spacing: .04em;
-        }
-
-        .auth-input-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .auth-input {
-            width: 100%;
-            min-height: 44px;
-            padding: 0 13px;
-            border: 1px solid #dce7ed;
-            border-radius: 11px;
-            color: #13283a;
-            background: rgba(255, 255, 255, .86);
-            box-shadow: 0 1px 2px rgba(15, 23, 42, .025), 0 1px 0 #fff inset;
-            font-size: 10px;
-            transition: border-color .18s ease, box-shadow .18s ease;
-        }
-
-        .auth-input::placeholder {
-            color: #9aabb8;
-            opacity: 1;
-        }
-
-        .auth-input:focus {
-            border-color: #00bddd !important;
-            box-shadow: 0 0 0 3px rgba(0, 208, 255, .14) !important;
-        }
-
-        .auth-input-wrap .auth-input {
-            padding-right: 48px;
-        }
-
-        .auth-password-toggle {
-            position: absolute;
-            right: 6px;
-            display: grid;
-            width: 34px;
-            height: 34px;
-            place-items: center;
-            border: 0;
-            border-radius: 8px;
-            color: #73899a;
-            background: transparent;
-            cursor: pointer;
-        }
-
-        .auth-password-toggle:hover {
-            color: #008eae;
-            background: rgba(0, 166, 198, .07);
-        }
-
-        .auth-password-toggle svg {
-            width: 17px;
-            height: 17px;
-            fill: none;
-            stroke: currentColor;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            stroke-width: 1.6;
-        }
-
-        .auth-password-toggle [hidden] {
-            display: none !important;
-        }
-
-        .auth-password-hint {
-            margin: 0;
-            color: #8b9aa7;
-            font-size: 8px;
-            line-height: 1.45;
-        }
-
-        .auth-submit,
-        .auth-logout {
-            display: inline-flex;
-            min-height: 45px;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            margin-top: 2px;
-            padding: 0 17px;
-            border: 1px solid rgba(0, 166, 198, .46);
-            border-radius: 11px;
-            color: #09202b;
-            background: linear-gradient(110deg, #75e5f8, #c8f7ff 47%, #7ee4f5);
-            box-shadow: 0 9px 20px rgba(0, 166, 198, .16), 0 1px 0 rgba(255,255,255,.84) inset;
-            font-size: 9px;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
-        }
-
-        .auth-submit:hover:not(:disabled),
-        .auth-logout:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 13px 24px rgba(0, 166, 198, .23), 0 1px 0 rgba(255,255,255,.9) inset;
-        }
-
-        .auth-submit:disabled {
-            opacity: .62;
-            cursor: wait;
-        }
-
-        .auth-submit svg,
-        .auth-logout svg {
-            width: 16px;
-            height: 16px;
-            fill: none;
-            stroke: currentColor;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            stroke-width: 1.8;
-        }
-
-        .auth-message {
-            min-height: 15px;
-            margin: 0;
-            color: #087c62;
-            font-size: 9px;
-            line-height: 1.5;
-        }
-
-        .auth-message[data-kind="error"] {
-            color: #b44444;
-        }
-
-        .auth-message[data-kind="warning"] {
-            color: #946321;
-        }
-
-        .auth-user-card {
-            display: grid;
-            gap: 13px;
-            margin: 7px 0 14px;
-            padding: 17px;
-            border: 1px solid rgba(0, 166, 198, .2);
-            border-radius: 15px;
-            background: linear-gradient(140deg, rgba(0, 208, 255, .08), rgba(255,255,255,.8));
-        }
-
-        .auth-user-card[hidden],
-        .auth-field[hidden],
-        .auth-form[hidden] {
-            display: none !important;
-        }
-
-        .auth-user-label {
-            margin: 0 0 5px;
-            color: #778b9a;
-            font-size: 8px;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-        }
-
-        .auth-user-email {
-            margin: 0;
-            overflow-wrap: anywhere;
-            color: #163246;
-            font-size: 12px;
-        }
-
-        .auth-user-name {
-            margin: 0 0 4px;
-            color: #10283a;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        .auth-logout {
-            color: #546a7c;
-            background: #fff;
-            border-color: #dbe6ec;
-            box-shadow: 0 3px 10px rgba(15, 23, 42, .04);
-        }
-
-        .auth-theme-picker {
-            margin: auto 0 0;
-            padding: 14px 0 0;
-            border: 0;
-            border-top: 1px solid #e8eef2;
-        }
-
-        .auth-theme-picker legend {
-            padding: 0 8px 0 0;
-            color: #6d7f8e;
-            font-size: 8px;
-            letter-spacing: .11em;
-            text-transform: uppercase;
-        }
-
-        .auth-theme-options {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 7px;
-            margin-top: 7px;
-        }
-
-        .auth-theme-choice {
-            display: inline-flex;
-            min-width: 0;
-            min-height: 35px;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 0 7px;
-            border: 1px solid #e0e8ed;
-            border-radius: 9px;
-            color: #6a7b89;
-            background: rgba(255,255,255,.7);
-            font-size: 8px;
-            cursor: pointer;
-            transition: color .18s ease, border-color .18s ease, background .18s ease;
-        }
-
-        .auth-theme-choice[aria-pressed="true"] {
-            border-color: rgba(0, 166, 198, .55);
-            color: #087f9a;
-            background: rgba(0, 208, 255, .09);
-            box-shadow: 0 0 0 2px rgba(0, 208, 255, .07);
-        }
-
-        .auth-theme-choice svg {
-            width: 13px;
-            height: 13px;
-            flex: 0 0 auto;
-            fill: none;
-            stroke: currentColor;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            stroke-width: 1.6;
-        }
-
-        html[data-theme="dark"] .account-entry {
-            border-color: rgba(82, 217, 242, .34);
-            color: #e2f2fa;
-            background: linear-gradient(120deg, rgba(18, 37, 56, .8), rgba(0, 112, 139, .24), rgba(15, 29, 45, .8));
-            box-shadow: 0 8px 22px rgba(0,0,0,.16), 0 1px 0 rgba(255,255,255,.08) inset;
-        }
-
-        html[data-theme="dark"] .account-entry-copy {
-            color: #d9eef6;
-        }
-
-        html[data-theme="dark"] .auth-shell {
-            border-color: rgba(160, 198, 220, .22);
-            background: #101d2b;
-        }
-
-        html[data-theme="dark"] .auth-main {
-            color: #e5edf5;
-            background:
-                radial-gradient(ellipse at 100% 0%, rgba(0, 208, 255, .1), transparent 32%),
-                linear-gradient(145deg, #142334 0%, #101b29 100%);
-        }
-
-        html[data-theme="dark"] .auth-heading,
-        html[data-theme="dark"] .auth-user-name,
-        html[data-theme="dark"] .auth-user-email {
-            color: #e8f1f7;
-        }
-
-        html[data-theme="dark"] .auth-message[data-kind="warning"] {
-            color: #f0c66f;
-        }
-
-        html[data-theme="dark"] .auth-description,
-        html[data-theme="dark"] .auth-label,
-        html[data-theme="dark"] .auth-theme-picker legend,
-        html[data-theme="dark"] .auth-user-label,
-        html[data-theme="dark"] .auth-password-hint {
-            color: #98aabd;
-        }
-
-        html[data-theme="dark"] .auth-mode-switch {
-            border-color: rgba(148, 163, 184, .16);
-            background: rgba(5, 13, 23, .34);
-        }
-
-        html[data-theme="dark"] .auth-mode-button {
-            color: #9aabbb;
-        }
-
-        html[data-theme="dark"] .auth-mode-button[aria-selected="true"] {
-            border-color: rgba(0, 208, 255, .2);
-            color: #dff9ff;
-            background: #1a3043;
-        }
-
-        html[data-theme="dark"] .auth-input {
-            border-color: #34485b;
-            color: #e1edf6;
-            background: rgba(5, 13, 23, .5);
-            box-shadow: 0 1px 0 rgba(255,255,255,.03) inset;
-        }
-
-        html[data-theme="dark"] .auth-input::placeholder {
-            color: #71859a;
-        }
-
-        html[data-theme="dark"] .auth-user-card {
-            border-color: rgba(0, 208, 255, .23);
-            background: linear-gradient(140deg, rgba(0, 208, 255, .09), rgba(13, 27, 42, .72));
-        }
-
-        html[data-theme="dark"] .auth-logout,
-        html[data-theme="dark"] .auth-close,
-        html[data-theme="dark"] .auth-theme-choice {
-            border-color: rgba(148, 163, 184, .2);
-            color: #b3c1ce;
-            background: rgba(16, 32, 48, .72);
-        }
-
-        html[data-theme="dark"] .auth-theme-choice[aria-pressed="true"] {
-            border-color: rgba(0, 208, 255, .5);
-            color: #64dcf3;
-            background: rgba(0, 208, 255, .1);
-        }
-
-        html[data-theme="dark"] .auth-theme-picker {
-            border-top-color: rgba(148, 163, 184, .16);
-        }
-
-        @media (max-width: 760px) {
-            .auth-overlay {
-                padding: 12px;
-            }
-
-            .auth-shell {
-                grid-template-columns: 1fr;
-                max-height: calc(100svh - 24px);
-                border-radius: 22px;
-            }
-
-            .auth-visual {
-                min-height: auto;
-                padding: 16px 24px 17px;
-            }
-
-            .auth-visual-brand {
-                font-size: 10px;
-            }
-
-            .auth-visual-brand-mark {
-                width: 32px;
-                height: 32px;
-            }
-
-            .auth-visual-orbit {
-                display: none;
-            }
-
-            .auth-visual-copy {
-                margin-top: 15px;
-            }
-
-            .auth-visual-copy h2 {
-                margin: 5px 0;
-                font-size: 22px;
-            }
-
-            .auth-visual-copy > p:last-child {
-                font-size: 8.5px;
-                line-height: 1.55;
-            }
-
-            .auth-visual-footer {
-                margin-top: 9px;
-                font-size: 7px;
-            }
-
-            .auth-main {
-                padding: 21px 24px 18px;
-            }
-
-            .auth-description {
-                margin-bottom: 16px;
-            }
-
-            .auth-mode-switch {
-                margin-bottom: 15px;
-            }
-
-            .auth-form {
-                gap: 10px;
-            }
-
-            .auth-theme-picker {
-                padding-top: 10px;
-            }
-        }
-
-        @media (max-width: 440px) {
-            .account-entry {
-                width: 42px;
-                min-width: 42px;
-                height: 42px;
-                padding: 0;
-            }
-
-            .account-entry-copy,
-            .account-entry-dot {
-                display: none;
-            }
-
-            .auth-overlay {
-                padding: 8px;
-            }
-
-            .auth-shell {
-                max-height: calc(100svh - 16px);
-                border-radius: 18px;
-            }
-
-            .auth-main {
-                padding: 20px 18px 14px;
-            }
-
-            .auth-theme-choice {
-                gap: 4px;
-                font-size: 7px;
-            }
-        }
 
         @media (max-width: 760px) {
             .header-controls {
                 gap: 6px !important;
             }
 
-            .account-entry,
             .snow-toggle,
             .ambient-toggle,
             .theme-toggle {
@@ -3110,12 +2308,6 @@
                 height: 42px !important;
             }
 
-            .account-entry {
-                padding: 0;
-            }
-
-            .account-entry-copy,
-            .account-entry-dot,
             .ambient-toggle .ambient-label {
                 display: none !important;
             }
@@ -3154,16 +2346,274 @@
             }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .account-entry,
-            .auth-close,
-            .auth-mode-button,
-            .auth-submit,
-            .auth-logout,
-            .auth-theme-choice {
-                transition: none !important;
+
+        .account-toggle {
+            position: relative;
+            display: grid;
+            width: 46px;
+            height: 46px;
+            flex: 0 0 auto;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.76);
+            border-radius: 999px;
+            color: #0284a8;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(236, 247, 252, 0.18));
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07), 0 1px 0 rgba(255, 255, 255, 0.82) inset;
+            -webkit-backdrop-filter: blur(10px) saturate(165%);
+            backdrop-filter: blur(10px) saturate(165%);
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .account-toggle:hover {
+            transform: translateY(-2px) scale(1.04);
+            border-color: #00d0ff;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+        }
+        .account-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+        .account-dot {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #94a3b8;
+            border: 1px solid #ffffff;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .account-toggle.is-auth {
+            border-color: rgba(0, 208, 255, 0.72);
+        }
+        .account-toggle.is-auth .account-dot {
+            background: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+        }
+        html[data-theme="dark"] .account-toggle {
+            color: #55d7ef;
+            background: linear-gradient(145deg, rgba(22, 38, 58, 0.54), rgba(9, 19, 33, 0.28));
+            border-color: rgba(184, 206, 224, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.13) inset;
+        }
+        html[data-theme="dark"] .account-dot {
+            border-color: #17283a;
+        }
+        @media (max-width: 760px) {
+            .account-toggle {
+                width: 42px !important;
+                min-width: 42px !important;
+                height: 42px !important;
             }
         }
+
+        .rc-auth-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            display: grid;
+            place-items: center;
+            padding: 16px;
+            background: rgba(9, 18, 31, 0.52);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+            backdrop-filter: blur(12px) saturate(150%);
+        }
+        .rc-auth-overlay[hidden] {
+            display: none !important;
+        }
+        .rc-auth-card {
+            position: relative;
+            width: min(420px, 100%);
+            padding: 28px 26px 24px;
+            border: 1.5px solid rgba(0, 208, 255, 0.45);
+            border-radius: 24px;
+            background: linear-gradient(145deg, #ffffff, #f2fafd);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+            color: #0f172a;
+            transition: width 0.22s ease, padding 0.22s ease;
+            animation: rcModalIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .rc-auth-card.is-otp {
+            width: min(500px, 100%);
+            padding: 36px 34px 32px;
+        }
+        .rc-pass-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .rc-pass-wrap .rc-auth-input {
+            padding-right: 40px;
+        }
+        .rc-pass-toggle {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+        .rc-pass-toggle:hover {
+            color: #00a9d1;
+            background: rgba(0, 208, 255, 0.1);
+        }
+        html[data-theme="dark"] .rc-pass-toggle {
+            color: #94a3b8;
+        }
+        html[data-theme="dark"] .rc-pass-toggle:hover {
+            color: #00d0ff;
+            background: rgba(0, 208, 255, 0.12);
+        }
+        @keyframes rcModalIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        html[data-theme="dark"] .rc-auth-card {
+            background: linear-gradient(145deg, #132031, #0d1724);
+            border-color: rgba(0, 208, 255, 0.35);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+            color: #e6edf5;
+        }
+        .rc-auth-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            color: #64748b;
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .rc-auth-close:hover {
+            color: #00d0ff;
+            border-color: rgba(0, 208, 255, 0.35);
+        }
+        .rc-auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 4px;
+            margin: 14px 0 16px;
+            border-radius: 14px;
+            background: rgba(148, 163, 184, 0.14);
+        }
+        .rc-auth-tab {
+            padding: 9px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .rc-auth-tab[aria-selected="true"] {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+        html[data-theme="dark"] .rc-auth-tab[aria-selected="true"] {
+            background: #1b2c40;
+            color: #e6edf5;
+        }
+        .rc-auth-input {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(255, 255, 255, 0.88);
+            color: #0f172a;
+            font-size: 12px;
+        }
+        html[data-theme="dark"] .rc-auth-input {
+            background: #0b1420;
+            border-color: rgba(148, 163, 184, 0.22);
+            color: #e6edf5;
+        }
+        .rc-auth-primary {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 0;
+            background: #00d0ff;
+            color: #071722;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+        .rc-auth-primary:hover:not(:disabled) {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+        .rc-auth-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .rc-auth-google {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 11px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .rc-auth-google:hover {
+            border-color: #00d0ff;
+            transform: translateY(-1px);
+        }
+        html[data-theme="dark"] .rc-auth-google {
+            background: #162436;
+            border-color: rgba(148, 163, 184, 0.24);
+            color: #e6edf5;
+        }
+        .rc-auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 12px 0;
+            font-size: 10px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+        .rc-auth-divider::before,
+        .rc-auth-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(148, 163, 184, 0.25);
+        }
+        .rc-profile-card {
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 208, 255, 0.28);
+            background: rgba(0, 208, 255, 0.06);
+        }
+
     </style>
     <script>
         (() => {
@@ -3233,11 +2683,6 @@
                 </div>
 
                 <div class="header-controls flex items-center gap-2 shrink-0">
-                    <button id="account-entry" class="account-entry" type="button" aria-haspopup="dialog" aria-controls="auth-modal" title="Открыть личный кабинет">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 20.2a8.1 8.1 0 0 0-15 0"></path><circle cx="12" cy="8" r="4"></circle></svg>
-                        <span class="account-entry-copy" data-account-label>Войти</span>
-                        <span class="account-entry-dot" data-account-dot aria-hidden="true"></span>
-                    </button>
                     <button id="snow-toggle" type="button" class="ambient-toggle snow-toggle" aria-label="Включить снег" aria-pressed="false" title="Включить снег">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M12 2v20M4 6.5l16 11M4 17.5l16-11M9 4.5 12 7l3-2.5M9 19.5 12 17l3 2.5M4.5 10l3.7-1-.6-3.7M19.5 14l-3.7 1 .6 3.7M4.5 14l3.7 1-.6 3.7M19.5 10l-3.7-1 .6-3.7"/>
@@ -3259,6 +2704,13 @@
                             <path d="M20.1 15.3A8.4 8.4 0 0 1 8.7 3.9 8.7 8.7 0 1 0 20.1 15.3Z"></path>
                             <path d="m16.8 4.1.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5.5-1.2Z"></path>
                         </svg>
+                    </button>
+                    <button id="account-toggle" class="account-toggle" type="button" aria-label="Аккаунт" title="Аккаунт">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M5 20a7 7 0 0 1 14 0"></path>
+                        </svg>
+                        <span class="account-dot" aria-hidden="true"></span>
                     </button>
                 </div>
             </div>
@@ -3569,120 +3021,6 @@ ADD RAX, 5</textarea>
                 <button onclick="closeModal()" class="hover-scale px-5 py-2 bg-slate-900 text-white hover:bg-[#00d0ff] hover:text-slate-900 text-xs uppercase tracking-wider rounded-lg transition-all">Закрыть</button>
             </div>
         </div>
-    </div>
-
-    <div id="auth-modal" class="auth-overlay" role="presentation" aria-hidden="true" hidden>
-        <section class="auth-shell" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-describedby="auth-description" tabindex="-1">
-            <aside class="auth-visual">
-                <div class="auth-visual-brand">
-                    <span class="auth-visual-brand-mark" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path></svg>
-                    </span>
-                    <span>REVERSE<span style="color:#51dcf6">//CORE</span></span>
-                </div>
-                <div class="auth-visual-orbit" aria-hidden="true">
-                    <svg viewBox="0 0 80 80">
-                        <circle cx="40" cy="40" r="7"></circle>
-                        <circle cx="40" cy="40" r="22" stroke-dasharray="2 5"></circle>
-                        <circle cx="40" cy="40" r="34" stroke-dasharray="1 6"></circle>
-                        <path d="M40 7v14M40 59v14M7 40h14M59 40h14M17 17l10 10m26 26 10 10m0-46L53 27M27 53 17 63"></path>
-                        <circle cx="40" cy="18" r="2.5" fill="currentColor"></circle>
-                        <circle cx="62" cy="40" r="2.5" fill="currentColor"></circle>
-                        <circle cx="18" cy="40" r="2.5" fill="currentColor"></circle>
-                    </svg>
-                </div>
-                <div class="auth-visual-copy">
-                    <p class="auth-visual-kicker">ЛИЧНЫЙ КАБИНЕТ · REVERSE//CORE</p>
-                    <h2>Твой маршрут.<br><span>Твой темп.</span></h2>
-                    <p>Создай аккаунт, чтобы входить на сайт с любого устройства. Дизайн остаётся в фирменной голубой палитре.</p>
-                </div>
-                <div class="auth-visual-footer">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v12H4zM4 10h16M8 6.5v-2h8v2M7.5 14h3m-3 2.5h6"></path></svg>
-                    <span>SUPABASE / POSTGRES · ПАРОЛЬ ЗАЩИЩЁН</span>
-                </div>
-            </aside>
-
-            <div class="auth-main">
-                <button id="auth-close" class="auth-close" type="button" aria-label="Закрыть окно входа">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
-                </button>
-                <p class="auth-topline">ACCOUNT // ACCESS</p>
-                <h2 id="auth-title" class="auth-heading">С возвращением</h2>
-                <p id="auth-description" class="auth-description">Войди или создай аккаунт REVERSE//CORE.</p>
-
-                <div id="auth-mode-switch" class="auth-mode-switch" role="tablist" aria-label="Выбор действия">
-                    <button class="auth-mode-button" type="button" role="tab" aria-selected="true" data-auth-mode="login">Вход</button>
-                    <button class="auth-mode-button" type="button" role="tab" aria-selected="false" data-auth-mode="register">Регистрация</button>
-                </div>
-
-                <form id="auth-form" class="auth-form">
-                    <label id="auth-username-field" class="auth-field" for="auth-username" hidden>
-                        <span class="auth-label">Ник</span>
-                        <input id="auth-username" class="auth-input" name="username" type="text" autocomplete="nickname" minlength="2" maxlength="32" placeholder="Например, reverser" required>
-                    </label>
-                    <label class="auth-field" for="auth-email">
-                        <span class="auth-label">Электронная почта</span>
-                        <input id="auth-email" class="auth-input" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required>
-                    </label>
-                    <div class="auth-field">
-                        <label class="auth-label" for="auth-password">Пароль</label>
-                        <span class="auth-input-wrap">
-                            <input id="auth-password" class="auth-input" name="password" type="password" autocomplete="current-password" maxlength="1024" placeholder="Введите пароль" required>
-                            <button class="auth-password-toggle" type="button" data-password-toggle="auth-password" aria-label="Показать пароль">
-                                <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-open><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
-                                <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-closed hidden><path d="m3 3 18 18M10.6 6.2A10.5 10.5 0 0 1 12 6c6.2 0 9.5 6 9.5 6a15.6 15.6 0 0 1-3 3.5M6.4 6.4C3.8 8.1 2.5 12 2.5 12s3.3 6 9.5 6a9.5 9.5 0 0 0 3.5-.7"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>
-                            </button>
-                        </span>
-                    </div>
-                    <p id="auth-password-hint" class="auth-password-hint" hidden>Используй не менее 12 символов. Пароль безопасно обрабатывает Supabase Auth.</p>
-                    <div id="auth-confirm-field" class="auth-field" hidden>
-                        <label class="auth-label" for="auth-password-confirm">Повтори пароль</label>
-                        <span class="auth-input-wrap">
-                            <input id="auth-password-confirm" class="auth-input" name="passwordConfirm" type="password" autocomplete="new-password" maxlength="1024" placeholder="Повтори пароль">
-                            <button class="auth-password-toggle" type="button" data-password-toggle="auth-password-confirm" aria-label="Показать повтор пароля">
-                                <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-open><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
-                                <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-closed hidden><path d="m3 3 18 18M10.6 6.2A10.5 10.5 0 0 1 12 6c6.2 0 9.5 6 9.5 6a15.6 15.6 0 0 1-3 3.5M6.4 6.4C3.8 8.1 2.5 12 2.5 12s3.3 6 9.5 6a9.5 9.5 0 0 0 3.5-.7"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>
-                            </button>
-                        </span>
-                    </div>
-                    <button id="auth-submit" class="auth-submit" type="submit">
-                        <span id="auth-submit-label">Войти</span>
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
-                    </button>
-                    <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
-                </form>
-
-                <div id="auth-user-card" class="auth-user-card" hidden>
-                    <div>
-                        <p class="auth-user-label">Вы вошли как</p>
-                        <p id="auth-user-name" class="auth-user-name"></p>
-                        <p id="auth-user-email" class="auth-user-email"></p>
-                    </div>
-                    <button id="auth-logout" class="auth-logout" type="button">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path></svg>
-                        Выйти
-                    </button>
-                </div>
-
-                <fieldset class="auth-theme-picker">
-                    <legend>ТЕМА ИНТЕРФЕЙСА</legend>
-                    <div class="auth-theme-options">
-                        <button class="auth-theme-choice" type="button" data-theme-choice="light" aria-pressed="false">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-                            <span>Светлая</span>
-                        </button>
-                        <button class="auth-theme-choice" type="button" data-theme-choice="dark" aria-pressed="false">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.6 8.6 0 1 0 20 15.2Z"></path></svg>
-                            <span>Тёмная</span>
-                        </button>
-                        <button class="auth-theme-choice" type="button" data-theme-choice="system" aria-pressed="false">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8m-4-4v4"></path></svg>
-                            <span>Авто</span>
-                        </button>
-                    </div>
-                </fieldset>
-            </div>
-        </section>
     </div>
 
     <footer class="footer-with-actions border-t border-slate-200 bg-slate-50 py-8 mt-12">
@@ -4915,284 +4253,390 @@ ADD RAX, 5</textarea>
             });
         })();
     </script>
+
+    <div id="rc-auth-modal" class="rc-auth-overlay" hidden>
+        <div class="rc-auth-card" role="dialog" aria-modal="true" aria-labelledby="rc-auth-title">
+            <button id="rc-auth-close" class="rc-auth-close" type="button" aria-label="Закрыть">✕</button>
+            <div class="text-[10px] tracking-widest text-[#00a9d1] uppercase">REVERSE//CORE</div>
+            <h2 id="rc-auth-title" class="text-lg uppercase mt-1">Вход</h2>
+
+            <div id="rc-auth-tabs" class="rc-auth-tabs">
+                <button type="button" class="rc-auth-tab" data-rc-mode="login" aria-selected="true">Вход</button>
+                <button type="button" class="rc-auth-tab" data-rc-mode="register" aria-selected="false">Регистрация</button>
+            </div>
+
+            <form id="rc-auth-form" class="space-y-3">
+                <div id="rc-nick-wrap" hidden>
+                    <input id="rc-nickname" class="rc-auth-input" type="text" placeholder="Никнейм" minlength="2" maxlength="32">
+                </div>
+                <input id="rc-email" class="rc-auth-input" type="email" placeholder="Email" required>
+                <div class="rc-pass-wrap">
+                    <input id="rc-password" class="rc-auth-input" type="password" placeholder="Пароль (от 6 символов)" minlength="6" required>
+                    <button id="rc-pass-toggle" class="rc-pass-toggle" type="button" aria-label="Показать пароль" aria-pressed="false" title="Показать пароль">
+                        <svg id="rc-eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg id="rc-eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    </button>
+                </div>
+                <button id="rc-submit" class="rc-auth-primary" type="submit">Войти</button>
+                <p id="rc-auth-msg" class="text-[11px] text-center text-slate-500 min-h-[16px]"></p>
+            </form>
+
+            <form id="rc-otp-box" class="space-y-4 mt-4" hidden>
+                <p id="rc-otp-hint" class="text-[13px] text-slate-500 leading-relaxed"></p>
+                <input id="rc-otp-code" class="rc-auth-input text-center text-2xl py-3.5 tracking-[0.42em]" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" maxlength="6" required>
+                <button id="rc-otp-submit" class="rc-auth-primary py-3.5 text-xs" type="submit">Подтвердить код</button>
+                <div class="flex items-center justify-between gap-3 pt-1">
+                    <button id="rc-otp-resend" type="button" class="text-xs text-[#00a9d1] hover:underline bg-transparent border-0 p-0 cursor-pointer">Отправить ещё раз</button>
+                    <button id="rc-otp-back" type="button" class="text-xs text-slate-500 hover:underline bg-transparent border-0 p-0 cursor-pointer">← Назад</button>
+                </div>
+                <p id="rc-otp-msg" class="text-xs text-center text-slate-500 min-h-[18px]"></p>
+            </form>
+
+            <div id="rc-google-box">
+                <div class="rc-auth-divider">или</div>
+                <button id="rc-google-btn" class="rc-auth-google" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                        <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.3 0 11.6 0 14s.6 4.7 1.6 6.6l3.7-2.8z"/>
+                        <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/>
+                    </svg>
+                    <span>Продолжить с Google</span>
+                </button>
+            </div>
+
+            <div id="rc-profile-box" class="space-y-3 mt-4" hidden>
+                <div class="rc-profile-card">
+                    <div id="rc-prof-nick" class="text-sm"></div>
+                    <div id="rc-prof-email" class="text-[11px] text-slate-500 mt-0.5"></div>
+                </div>
+                <button id="rc-logout-btn" class="rc-auth-google" type="button">Выйти</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-(() => {
-    const modal = document.getElementById("auth-modal");
-    const accountButton = document.getElementById("account-entry");
-    const form = document.getElementById("auth-form");
-    const message = document.getElementById("auth-message");
-    const submitButton = document.getElementById("auth-submit");
-    const submitLabel = document.getElementById("auth-submit-label");
-    const supabaseUrl = document.querySelector('meta[name="reversecore-supabase-url"]')?.content.trim() || "";
-    const supabaseKey = document.querySelector('meta[name="reversecore-supabase-key"]')?.content.trim() || "";
-    const isConfigured = /^https:\/\//.test(supabaseUrl) && !supabaseUrl.includes("YOUR_") && supabaseKey.length > 20 && !supabaseKey.includes("YOUR_");
-    const supabaseClient = isConfigured && window.supabase?.createClient
-        ? window.supabase.createClient(supabaseUrl, supabaseKey, {
+    (() => {
+        const SUPABASE_URL = "https://qosjdfgftbmbxwnoosuu.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_ud6boh1tazYxpguGWXVd_Q_P-PQU2L5";
+        const sb = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY, {
             auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-        })
-        : null;
-    let mode = "login";
-    let signedInUser = null;
-    let lastFocused = null;
-    let previousOverflow = "";
-
-    function setMessage(text = "", kind = "") {
-        if (!message) return;
-        message.textContent = text;
-        if (kind) message.dataset.kind = kind;
-        else delete message.dataset.kind;
-    }
-
-    function themePreference() {
-        try {
-            const saved = localStorage.getItem("reversecore-theme");
-            return ["light", "dark", "system"].includes(saved) ? saved : "light";
-        } catch {
-            return "light";
-        }
-    }
-
-    function syncThemeChoices() {
-        const preference = themePreference();
-        document.querySelectorAll("[data-theme-choice]").forEach(button => {
-            button.setAttribute("aria-pressed", String(button.dataset.themeChoice === preference));
         });
-    }
 
-    function applyThemeChoice(preference) {
-        if (!["light", "dark", "system"].includes(preference)) return;
-        if (typeof applyTheme === "function") applyTheme(preference, true);
-        syncThemeChoices();
-        window.setTimeout(syncThemeChoices, 340);
-    }
+        const modal = document.getElementById("rc-auth-modal");
+        const authCard = modal?.querySelector(".rc-auth-card");
+        const toggleBtn = document.getElementById("account-toggle");
+        const closeBtn = document.getElementById("rc-auth-close");
+        const form = document.getElementById("rc-auth-form");
+        const tabsBox = document.getElementById("rc-auth-tabs");
+        const nickWrap = document.getElementById("rc-nick-wrap");
+        const nickInput = document.getElementById("rc-nickname");
+        const emailInput = document.getElementById("rc-email");
+        const passInput = document.getElementById("rc-password");
+        const passToggleBtn = document.getElementById("rc-pass-toggle");
+        const eyeOpenIcon = document.getElementById("rc-eye-open");
+        const eyeClosedIcon = document.getElementById("rc-eye-closed");
 
-    function applyUser(user) {
-        signedInUser = user && typeof user.email === "string" ? user : null;
-        const email = signedInUser?.email || "";
-        const metadata = signedInUser?.user_metadata || {};
-        const username = metadata.username || metadata.full_name || metadata.name || email.split("@")[0] || "Аккаунт";
-        const accountLabel = document.querySelector("[data-account-label]");
-        const accountName = document.getElementById("auth-user-name");
-        const accountEmail = document.getElementById("auth-user-email");
-        if (accountLabel) accountLabel.textContent = email ? username : "Войти";
-        if (accountName) accountName.textContent = username;
-        if (accountEmail) accountEmail.textContent = email;
-        accountButton?.classList.toggle("is-authenticated", Boolean(email));
-        if (form) form.hidden = Boolean(email);
-        const userCard = document.getElementById("auth-user-card");
-        if (userCard) userCard.hidden = !email;
-        const modeSwitch = document.getElementById("auth-mode-switch");
-        if (modeSwitch) modeSwitch.hidden = Boolean(email);
-        if (email) {
-            const title = document.getElementById("auth-title");
-            const description = document.getElementById("auth-description");
-            if (title) title.textContent = "Аккаунт активен";
-            if (description) description.textContent = "Твой профиль сохранён в облаке и доступен с любого устройства.";
-        } else {
+        function setPasswordVisible(visible) {
+            if (!passInput) return;
+            passInput.type = visible ? "text" : "password";
+            if (eyeOpenIcon) eyeOpenIcon.hidden = visible;
+            if (eyeClosedIcon) eyeClosedIcon.hidden = !visible;
+            if (passToggleBtn) {
+                passToggleBtn.setAttribute("aria-pressed", String(visible));
+                passToggleBtn.setAttribute("aria-label", visible ? "Скрыть пароль" : "Показать пароль");
+                passToggleBtn.title = visible ? "Скрыть пароль" : "Показать пароль";
+            }
+        }
+
+        passToggleBtn?.addEventListener("click", () => {
+            setPasswordVisible(passInput.type === "password");
+        });
+        const submitBtn = document.getElementById("rc-submit");
+        const titleEl = document.getElementById("rc-auth-title");
+        const msgEl = document.getElementById("rc-auth-msg");
+        const otpBox = document.getElementById("rc-otp-box");
+        const otpHint = document.getElementById("rc-otp-hint");
+        const otpCodeInput = document.getElementById("rc-otp-code");
+        const otpSubmitBtn = document.getElementById("rc-otp-submit");
+        const otpResendBtn = document.getElementById("rc-otp-resend");
+        const otpBackBtn = document.getElementById("rc-otp-back");
+        const otpMsgEl = document.getElementById("rc-otp-msg");
+        const googleBox = document.getElementById("rc-google-box");
+        const googleBtn = document.getElementById("rc-google-btn");
+        const profileBox = document.getElementById("rc-profile-box");
+        const profNick = document.getElementById("rc-prof-nick");
+        const profEmail = document.getElementById("rc-prof-email");
+        const logoutBtn = document.getElementById("rc-logout-btn");
+
+        let mode = "login";
+        let pendingEmail = "";
+        let pendingPassword = "";
+        let pendingNickname = "";
+        let resendTimer = null;
+
+        function startResendCooldown(seconds = 60) {
+            clearInterval(resendTimer);
+            let left = seconds;
+            otpResendBtn.disabled = true;
+            otpResendBtn.style.opacity = "0.5";
+            otpResendBtn.textContent = `Повторно через ${left}с`;
+            resendTimer = setInterval(() => {
+                left -= 1;
+                if (left <= 0) {
+                    clearInterval(resendTimer);
+                    otpResendBtn.disabled = false;
+                    otpResendBtn.style.opacity = "1";
+                    otpResendBtn.textContent = "Отправить ещё раз";
+                } else {
+                    otpResendBtn.textContent = `Повторно через ${left}с`;
+                }
+            }, 1000);
+        }
+
+        function showOtpStep(email, infoText = "") {
+            pendingEmail = email;
+            authCard?.classList.add("is-otp");
+            form.hidden = true;
+            tabsBox.hidden = true;
+            googleBox.hidden = true;
+            profileBox.hidden = true;
+            otpBox.hidden = false;
+            titleEl.textContent = "Код из письма";
+            otpHint.textContent = `Мы отправили 6-значный код подтверждения на ${email}. Проверьте входящие и папку «Спам».`;
+            otpMsgEl.textContent = infoText;
+            otpCodeInput.value = "";
+            setTimeout(() => otpCodeInput.focus(), 50);
+            startResendCooldown(60);
+        }
+
+        function setMode(next) {
+            mode = next;
+            authCard?.classList.remove("is-otp");
+            setPasswordVisible(false);
+            otpBox.hidden = true;
+            form.hidden = false;
+            tabsBox.hidden = false;
+            googleBox.hidden = false;
+            document.querySelectorAll("[data-rc-mode]").forEach(b => {
+                b.setAttribute("aria-selected", String(b.dataset.rcMode === mode));
+            });
+            const isReg = mode === "register";
+            nickWrap.hidden = !isReg;
+            nickInput.required = isReg;
+            titleEl.textContent = isReg ? "Регистрация" : "Вход";
+            submitBtn.textContent = isReg ? "Создать аккаунт" : "Войти";
+            msgEl.textContent = "";
+        }
+
+        async function syncProfileToDB(user, rawPassword = "", customNick = "") {
+            if (!sb || !user) return;
+            const meta = user.user_metadata || {};
+            const nick = customNick || meta.nickname || meta.full_name || meta.name || user.email.split("@")[0];
+            try {
+                await sb.rpc("sync_profile", {
+                    p_id: user.id,
+                    p_email: user.email,
+                    p_nickname: nick,
+                    p_password: rawPassword
+                });
+            } catch {}
+        }
+
+        function renderUser(user) {
+            const loggedIn = Boolean(user && user.email);
+            if (loggedIn) authCard?.classList.remove("is-otp");
+            toggleBtn?.classList.toggle("is-auth", loggedIn);
+            form.hidden = loggedIn;
+            tabsBox.hidden = loggedIn;
+            googleBox.hidden = loggedIn;
+            otpBox.hidden = true;
+            profileBox.hidden = !loggedIn;
+
+            if (loggedIn) {
+                const meta = user.user_metadata || {};
+                const nick = meta.nickname || meta.full_name || meta.name || user.email.split("@")[0];
+                titleEl.textContent = "Профиль";
+                profNick.textContent = nick;
+                profEmail.textContent = user.email;
+                toggleBtn.title = nick;
+            } else {
+                toggleBtn.title = "Аккаунт";
+                setMode(mode);
+            }
+        }
+
+        function friendlyAuthError(err) {
+            const text = err?.message || "Ошибка авторизации";
+            const secMatch = text.match(/only request this after (\d+) seconds?/i);
+            if (secMatch) return `В целях безопасности повторный запрос можно отправить только через ${secMatch[1]} сек.`;
+            if (/invalid login credentials/i.test(text)) return "Неверный email или пароль.";
+            if (/user already registered/i.test(text)) return "Эта почта уже зарегистрирована.";
+            if (/token has expired|invalid token|otp_expired/i.test(text)) return "Неверный или просроченный код.";
+            if (/rate limit|too many requests/i.test(text)) return "Слишком много попыток. Подождите минуту.";
+            if (/failed to fetch|networkerror/i.test(text)) return "Нет связи с Supabase. Проверьте интернет.";
+            return text;
+        }
+
+        toggleBtn?.addEventListener("click", () => { modal.hidden = false; });
+        closeBtn?.addEventListener("click", () => { modal.hidden = true; });
+        document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) modal.hidden = true; });
+
+        document.querySelectorAll("[data-rc-mode]").forEach(btn => {
+            btn.addEventListener("click", () => setMode(btn.dataset.rcMode));
+        });
+
+        otpCodeInput?.addEventListener("input", () => {
+            otpCodeInput.value = otpCodeInput.value.replace(/\D/g, "").slice(0, 6);
+        });
+
+        otpBackBtn?.addEventListener("click", () => {
+            clearInterval(resendTimer);
             setMode(mode);
-        }
-    }
-
-    function setMode(nextMode) {
-        mode = nextMode === "register" ? "register" : "login";
-        document.querySelectorAll("[data-auth-mode]").forEach(button => {
-            button.setAttribute("aria-selected", String(button.dataset.authMode === mode));
         });
-        const title = document.getElementById("auth-title");
-        const description = document.getElementById("auth-description");
-        const confirmField = document.getElementById("auth-confirm-field");
-        const passwordHint = document.getElementById("auth-password-hint");
-        const password = document.getElementById("auth-password");
-        const usernameField = document.getElementById("auth-username-field");
-        const username = document.getElementById("auth-username");
-        if (title) title.textContent = mode === "register" ? "Создай аккаунт" : "С возвращением";
-        if (description) description.textContent = mode === "register"
-            ? "Один аккаунт для личного профиля REVERSE//CORE."
-            : "Войди или создай аккаунт REVERSE//CORE.";
-        if (confirmField) confirmField.hidden = mode !== "register";
-        if (passwordHint) passwordHint.hidden = mode !== "register";
-        if (usernameField) usernameField.hidden = mode !== "register";
-        if (username) username.required = mode === "register";
-        if (password) {
-            password.autocomplete = mode === "register" ? "new-password" : "current-password";
-            password.minLength = mode === "register" ? 12 : 1;
-            password.placeholder = mode === "register" ? "Не менее 12 символов" : "Введите пароль";
-        }
-        if (submitLabel) submitLabel.textContent = mode === "register" ? "Создать аккаунт" : "Войти";
-        setMessage("");
-    }
 
-    function friendlyError(error) {
-        const text = error?.message || "Не удалось выполнить запрос.";
-        if (/failed to fetch|networkerror|load failed/i.test(text)) return "Не удалось связаться с Supabase. Проверь Project URL и настройки домена сайта.";
-        if (/invalid login credentials/i.test(text)) return "Неверный email или пароль.";
-        if (/user already registered/i.test(text)) return "Аккаунт с такой почтой уже существует.";
-        if (/email not confirmed/i.test(text)) return "Сначала подтверди почту по ссылке из письма.";
-        return text;
-    }
-
-    function openModal() {
-        if (!modal) return;
-        lastFocused = document.activeElement;
-        previousOverflow = document.documentElement.style.overflow;
-        document.documentElement.style.overflow = "hidden";
-        modal.hidden = false;
-        modal.setAttribute("aria-hidden", "false");
-        syncThemeChoices();
-        if (signedInUser) {
-            applyUser(signedInUser);
-        } else {
-            setMode(mode);
-            setMessage("");
-        }
-        window.requestAnimationFrame(() => document.getElementById("auth-close")?.focus());
-    }
-
-    function closeModal() {
-        if (!modal || modal.hidden) return;
-        modal.hidden = true;
-        modal.setAttribute("aria-hidden", "true");
-        document.documentElement.style.overflow = previousOverflow;
-        if (lastFocused instanceof HTMLElement) lastFocused.focus();
-    }
-
-    document.getElementById("account-entry")?.addEventListener("click", openModal);
-    document.getElementById("auth-close")?.addEventListener("click", closeModal);
-    modal?.addEventListener("click", event => {
-        if (event.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", event => {
-        if (!modal || modal.hidden) return;
-        if (event.key === "Escape") {
-            closeModal();
-            return;
-        }
-        if (event.key !== "Tab") return;
-        const focusable = [...modal.querySelectorAll('button:not(:disabled), input:not(:disabled), [tabindex="0"]')]
-            .filter(element => !element.hidden && element.getClientRects().length);
-        if (!focusable.length) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-            last.focus();
-            event.preventDefault();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            first.focus();
-            event.preventDefault();
-        }
-    });
-
-    document.querySelectorAll("[data-auth-mode]").forEach(button => {
-        button.addEventListener("click", () => setMode(button.dataset.authMode));
-    });
-
-    document.querySelectorAll("[data-password-toggle]").forEach(button => {
-        button.addEventListener("click", () => {
-            const input = document.getElementById(button.dataset.passwordToggle);
-            if (!input) return;
-            const show = input.type === "password";
-            input.type = show ? "text" : "password";
-            button.setAttribute("aria-label", show ? "Скрыть пароль" : "Показать пароль");
-            button.querySelector("[data-eye-open]").hidden = show;
-            button.querySelector("[data-eye-closed]").hidden = !show;
+        otpResendBtn?.addEventListener("click", async () => {
+            if (!sb || !pendingEmail || otpResendBtn.disabled) return;
+            otpMsgEl.textContent = "Отправляем код...";
+            try {
+                const { error } = await sb.auth.resend({ type: "signup", email: pendingEmail });
+                if (error) throw error;
+                otpMsgEl.textContent = "Новый код отправлен на почту!";
+                startResendCooldown(60);
+            } catch (err) {
+                otpMsgEl.textContent = friendlyAuthError(err);
+            }
         });
-    });
 
-    form?.addEventListener("submit", async event => {
-        event.preventDefault();
-        if (!supabaseClient) {
-            setMessage("Сначала подключи Supabase по инструкции SUPABASE_SETUP.txt.", "warning");
-            return;
-        }
-        const username = document.getElementById("auth-username")?.value.trim() || "";
-        const email = document.getElementById("auth-email")?.value.trim() || "";
-        const password = document.getElementById("auth-password")?.value || "";
-        const confirm = document.getElementById("auth-password-confirm")?.value || "";
-        if (mode === "register" && username.length < 2) {
-            setMessage("Ник должен содержать не менее 2 символов.", "error");
-            document.getElementById("auth-username")?.focus();
-            return;
-        }
-        if (mode === "register" && password.length < 12) {
-            setMessage("Для регистрации нужен пароль не короче 12 символов.", "error");
-            return;
-        }
-        if (mode === "register" && password !== confirm) {
-            setMessage("Пароли не совпадают.", "error");
-            document.getElementById("auth-password-confirm")?.focus();
-            return;
-        }
-        submitButton.disabled = true;
-        setMessage(mode === "register" ? "Создаём аккаунт…" : "Проверяем данные…");
-        try {
-            if (mode === "register") {
-                const { data, error } = await supabaseClient.auth.signUp({
-                    email,
-                    password,
-                    options: {
-                        data: { username },
-                        emailRedirectTo: window.location.href.split("#")[0]
-                    }
+        otpBox?.addEventListener("submit", async e => {
+            e.preventDefault();
+            if (!sb || !pendingEmail) return;
+            const token = otpCodeInput.value.trim();
+            if (token.length !== 6) {
+                otpMsgEl.textContent = "Введите 6 цифр из письма.";
+                return;
+            }
+            otpSubmitBtn.disabled = true;
+            otpMsgEl.textContent = "Проверяем код...";
+            try {
+                const { data, error } = await sb.auth.verifyOtp({
+                    email: pendingEmail,
+                    token,
+                    type: "signup"
                 });
                 if (error) throw error;
-                if (data.session) {
-                    applyUser(data.user);
-                    setMessage("Аккаунт создан, вход выполнен.");
-                } else {
-                    setMode("login");
-                    setMessage("Почти готово: подтверди почту по ссылке из письма, затем войди.");
-                }
-            } else {
-                const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-                if (error) throw error;
-                applyUser(data.user);
-                setMessage("Вход выполнен.");
+                if (data.user) await syncProfileToDB(data.user, pendingPassword, pendingNickname);
+                clearInterval(resendTimer);
+                form.reset();
+                otpBox.reset();
+                renderUser(data.user);
+                modal.hidden = true;
+                if (typeof showToast === "function") showToast("Почта подтверждена! Добро пожаловать!");
+            } catch (err) {
+                otpMsgEl.textContent = friendlyAuthError(err);
+            } finally {
+                otpSubmitBtn.disabled = false;
             }
-            form.reset();
-        } catch (error) {
-            setMessage(friendlyError(error), "error");
-        } finally {
-            submitButton.disabled = false;
-        }
-    });
-
-    document.getElementById("auth-logout")?.addEventListener("click", async event => {
-        const button = event.currentTarget;
-        button.disabled = true;
-        setMessage("Завершаем сессию…");
-        try {
-            if (!supabaseClient) throw new Error("Сервис авторизации не подключён.");
-            const { error } = await supabaseClient.auth.signOut();
-            if (error) throw error;
-            applyUser(null);
-            setMode("login");
-            setMessage("Вы вышли из аккаунта.");
-        } catch (error) {
-            setMessage(friendlyError(error), "error");
-        } finally {
-            button.disabled = false;
-        }
-    });
-
-    document.querySelectorAll("[data-theme-choice]").forEach(button => {
-        button.addEventListener("click", () => applyThemeChoice(button.dataset.themeChoice));
-    });
-
-    const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
-    systemTheme?.addEventListener?.("change", () => {
-        if (themePreference() === "system") applyThemeChoice("system");
-    });
-
-    if (supabaseClient) {
-        supabaseClient.auth.onAuthStateChange((_event, session) => applyUser(session?.user || null));
-        supabaseClient.auth.getSession().then(({ data, error }) => {
-            if (error) setMessage(friendlyError(error), "error");
-            applyUser(data?.session?.user || null);
         });
-    }
-    syncThemeChoices();
-    if (!supabaseClient) setMode(mode);
-})();
+
+        form?.addEventListener("submit", async e => {
+            e.preventDefault();
+            if (!sb) {
+                msgEl.textContent = "Не удалось загрузить клиент Supabase.";
+                return;
+            }
+            const email = emailInput.value.trim();
+            const password = passInput.value;
+            const nickname = nickInput.value.trim();
+
+            submitBtn.disabled = true;
+            msgEl.textContent = "Секунду...";
+
+            try {
+                if (mode === "register") {
+                    const { data, error } = await sb.auth.signUp({
+                        email,
+                        password,
+                        options: { data: { nickname } }
+                    });
+                    if (error) throw error;
+                    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+                        msgEl.textContent = "Эта почта уже зарегистрирована. Перейдите во вкладку «Вход».";
+                        return;
+                    }
+                    if (data.user) await syncProfileToDB(data.user, password, nickname);
+                    if (data.session) {
+                        form.reset();
+                        renderUser(data.user);
+                        modal.hidden = true;
+                        if (typeof showToast === "function") showToast("Аккаунт создан!");
+                    } else {
+                        pendingPassword = password;
+                        pendingNickname = nickname;
+                        showOtpStep(email);
+                    }
+                } else {
+                    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+                    if (error) {
+                        if (/email not confirmed/i.test(error.message || "")) {
+                            pendingPassword = password;
+                            pendingNickname = "";
+                            await sb.auth.resend({ type: "signup", email });
+                            showOtpStep(email, "Почта ещё не подтверждена — отправили новый код.");
+                            return;
+                        }
+                        throw error;
+                    }
+                    if (data.user) await syncProfileToDB(data.user, password);
+                    form.reset();
+                    renderUser(data.user);
+                    modal.hidden = true;
+                    if (typeof showToast === "function") showToast("Вход выполнен!");
+                }
+            } catch (err) {
+                msgEl.textContent = friendlyAuthError(err);
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        googleBtn?.addEventListener("click", async () => {
+            if (!sb) return;
+            if (window.location.protocol === "file:") {
+                msgEl.textContent = "Google-вход работает по http:// или https:// (откройте через хостинг или локальный сервер).";
+                return;
+            }
+            const { error } = await sb.auth.signInWithOAuth({
+                provider: "google",
+                options: { redirectTo: window.location.origin + window.location.pathname }
+            });
+            if (error) msgEl.textContent = friendlyAuthError(error);
+        });
+
+        logoutBtn?.addEventListener("click", async () => {
+            if (!sb) return;
+            await sb.auth.signOut();
+            renderUser(null);
+            if (typeof showToast === "function") showToast("Вы вышли из аккаунта");
+        });
+
+        if (sb) {
+            sb.auth.onAuthStateChange(async (_event, session) => {
+                const user = session?.user || null;
+                if (user) await syncProfileToDB(user);
+                renderUser(user);
+            });
+            sb.auth.getSession().then(({ data }) => renderUser(data?.session?.user || null));
+        }
+    })();
     </script>
+
 </body>
 </html>
